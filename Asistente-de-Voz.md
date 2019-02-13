@@ -83,3 +83,33 @@ public static async Task RecognizeSpeechAsync(SpeechRecognizer recognizer)
 Lo interesante de usar este tipo de métodos es la palabra reservada "async", lo que indica es que este método se quiere sincronizar con métodos que se ejecutarán de forma asíncrona, mientras que la palabra clave "await" es la que permite que un método que ha llamado a otro método asíncrono se espere a que dicho método asíncrono termine. 
 
 Para declarar un método que pueda ser llamado de forma asíncrona, lo único que debemos hacer es devolver un Task o Task<T> desde este método; con esto lo que logramos hacer  son tareas paralelas para evitar el uso de CPU y memoria de manera exagerada.
+
+***
+
+## Resultados
+
+* [[https://github.com/dalejWTF/VoiceAssistant/blob/master/Capturas/rendimiento.png|width=50]]
+
+Como podemos observar en la figura, durante la ejecución del programa los usuarios no han experimentado ningún tipo de interrupciones o fallos durante el uso. El número de instrucciones que requirieron los usuarios durante el proceso no eran superiores a diez. 
+En cuanto al uso de componentes, el programa no requería de grandes cantidades.
+
+* [[https://github.com/dalejWTF/VoiceAssistant/blob/master/Capturas/usoComponentes.png|width=50]]
+
+Aqui podemos observar que el uso de la memoria al arrancar el programa llega a 80mb hasta que termina de cargar toda la información, si se usa el programa mientras termina de cargar, el uso de memoria aumenta hasta terminar la carga necesaria. Al terminar de cargar la información predefinida requerida, el uso de memoria no aumenta de 83mb.
+El procesador al arrancar requiere un poco más de potencia para lograr precargar la información requerida con rapidez, al tener métodos asíncronos podemos ejecutar operaciones mientras cargaba la información sin sobre exigir al procesador y dando una eficiencia considerable al momento de su uso.
+
+Esta aplicación al ser usada con Azure hemos podido notar una mejora en el rendimiento, al contrario de realizar con diccionarios locales que tardan demasiado al cargarse y demoran al hacer comparaciones.
+
+Azure nos ofrece un resultado demasiado bueno con el reconocimiento de voz, lo cual nos ayuda bastante al realizar este tipo de programas, al mismo tiempo que ofrece una búsqueda selecta de información para que el usuario final esté más seguro sobre lo que está leyendo.
+Los procesos de lectura son entendibles y fácil de captar las instrucciones que el programa realiza; al mismo tiempo que con los iconos que tiene, hace de la interfaz un programa muy amigable para el usuario final.
+
+***
+## Mejoras
+* Las mejoras van acorde a las licencias, al tener licencias gratuitas y de prueba no podemos expandir demasiado sobre todo con temas de lenguaje, que es la limitante más grande en nuestro entorno, por el hecho de que nuestra sociedad habla en español y el porcentaje de personas que hablan inglés es reducido.
+* Realizar pruebas con variedad de base de datos, ya que es intuitivo sobre diferentes tipos de signos (como el dólar), que hace de su lectura eficiente y de mayor entendimiento para el usuario final.
+* Reducir el tiempo de reconocimiento de voz, al estar en un ambiente con ruido moderado, el reconocimiento de voz tiende a fallar un poco y no devolver un resultado esperado.
+
+
+## Resultados
+El uso de asistentes de voz ha sido algo nuevo y entretenido para varias personas que usaron este método de búsquedas. Al cambiar la rutina, los usuarios disfrutaron de un modo de búsqueda diferente y amigable, con una experiencia nueva y entretenida.
+El cuanto al rendimiento es bueno y no presenta ningún tipo de falencia, excepto al no tener una conexión de internet, la cual es fundamental al hacer uso del reconocimiento de voz para las instrucciones a realizar por el programa.
