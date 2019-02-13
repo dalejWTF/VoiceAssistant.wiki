@@ -62,5 +62,19 @@ Las operaciones que se puede realizar en esta interfaz son:
 Entre lo más relevante del código esta el reconocimiento de voz, para esto se necesita una key que se la puede conseguir en la [página oficial de Microsoft Azure](https://azure.microsoft.com/es-es). 
 
 ```csharp
-using Micorosfot.Azure.CognitiveServices;
+using Microsoft.CognitiveServices.Speech;
+
+var config = SpeechConfig.FromSubscription("YourSubscriptionKey", "YourServiceRegion");
+var recognizer = new SpeechRecognizer(config);
+await RecognizeSpeechAsync(recognizer);
+
+```
+
+```csharp
+var result = await recognizer.RecognizeOnceAsync();
+if (result.Reason == ResultReason.RecognizedSpeech)
+{
+/ asda
+}
+
 ```
