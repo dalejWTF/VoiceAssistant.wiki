@@ -71,10 +71,15 @@ await RecognizeSpeechAsync(recognizer);
 ```
 
 ```csharp
-var result = await recognizer.RecognizeOnceAsync();
-if (result.Reason == ResultReason.RecognizedSpeech)
+public static async Task RecognizeSpeechAsync(SpeechRecognizer recognizer)
 {
-/ asda
+    var result = await recognizer.RecognizeOnceAsync();
+    if (result.Reason == ResultReason.RecognizedSpeech)
+    {
+        //Some code here
+    }
 }
-
 ```
+Lo interesante de usar este tipo de métodos es la palabra reservada "async", lo que indica es que este método se quiere sincronizar con métodos que se ejecutarán de forma asíncrona, mientras que la palabra clave "await" es la que permite que un método que ha llamado a otro método asíncrono se espere a que dicho método asíncrono termine. 
+
+Para declarar un método que pueda ser llamado de forma asíncrona, lo único que debemos hacer es devolver un Task o Task<T> desde este método; con esto lo que logramos hacer  son tareas paralelas para evitar el uso de CPU y memoria de manera exagerada.
